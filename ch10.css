@@ -1,0 +1,13 @@
+.btn{
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.btn-active{
+    background-color: #f4f4f4;
+    color: black;
+}
