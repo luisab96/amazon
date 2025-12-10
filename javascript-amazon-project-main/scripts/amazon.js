@@ -45,7 +45,7 @@ products.forEach((product) => {
 
         <div class="product-spacer"></div>
 
-        <div class="added-to-cart">
+        <div class="added-to-cart js-added-to-cart">
             <img src="images/icons/checkmark.png" />
             Added
         </div>
@@ -61,6 +61,9 @@ grid.innerHTML = productsHTML;
 
 document.querySelectorAll(".js-add-to-cart").forEach((button) => {
   button.addEventListener("click", () => {
+    document
+      .querySelector(".js-added-to-cart")
+      .classList.add("js-added-unhide");
     const productId = button.dataset.productId;
 
     let matchingItem;
