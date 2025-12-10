@@ -64,9 +64,9 @@ document.querySelectorAll(".js-add-to-cart").forEach((button) => {
     const productId = button.dataset.productId;
 
     let matchingItem;
-    let quantitySelected = document.querySelector(
-      `.js-quantity-selector-${productId}`
-    ).value;
+    let quantity = Number(
+      document.querySelector(`.js-quantity-selector-${productId}`).value
+    );
 
     cart.forEach((item) => {
       if (productId === item.productId) {
@@ -75,11 +75,11 @@ document.querySelectorAll(".js-add-to-cart").forEach((button) => {
     });
 
     if (matchingItem) {
-      matchingItem.quantity += Number(quantitySelected);
+      matchingItem.quantity += quantity;
     } else {
       cart.push({
-        productId: productId,
-        quantity: Number(quantitySelected),
+        productId,
+        quantity,
       });
     }
 
