@@ -45,7 +45,7 @@ products.forEach((product) => {
 
         <div class="product-spacer"></div>
 
-        <div class="added-to-cart js-added-to-cart">
+        <div class="added-to-cart js-added-to-cart-${product.id}">
             <img src="images/icons/checkmark.png" />
             Added
         </div>
@@ -59,11 +59,10 @@ products.forEach((product) => {
 const grid = document.querySelector(".js-products-grid");
 grid.innerHTML = productsHTML;
 
+const addedMessageTimeouts = {};
+
 document.querySelectorAll(".js-add-to-cart").forEach((button) => {
   button.addEventListener("click", () => {
-    document
-      .querySelector(".js-added-to-cart")
-      .classList.add("js-added-unhide");
     const productId = button.dataset.productId;
 
     let matchingItem;
@@ -93,5 +92,22 @@ document.querySelectorAll(".js-add-to-cart").forEach((button) => {
     });
 
     document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
+
+    const addedMessage = document.querySelector(
+      `.js-added-to-cart-${productId}`
+    );
+
+    addedMessage.classList.add("js-added-unhide");
+
+    const previousTimeoutId = addedMessageTimeouts[productId];
+    if (previousTimeoutId) {
+      clearTimeout(previousTimeoutId);
+    }
+
+    const timeoutId = setTimeout(() => {
+      addedMessage.classList.remove("js-added-unhide");
+    }, 2000);
+
+    addedMessageTimeouts[productId] = timeoutId;
   });
 });
