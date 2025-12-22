@@ -1,9 +1,12 @@
+import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
+
 export const deliveryOptions = [
   {
     id: "1",
     deliveryDays: 7,
     priceCents: 0,
   },
+
   {
     id: "2",
     deliveryDays: 3,
@@ -25,4 +28,19 @@ export function getDeliveryOption(deliveryOptionId) {
   });
 
   return deliveryOption || deliveryOptions[0];
+}
+
+export function calculateDeliveryDate(deliveryOption) {
+  const today = dayjs();
+  let deliveryDate = today.add(deliveryOption.deliveryDays, "days");
+  // Skip Saturdays and Sundays: if calculated date is Sat (6) add 2 days, if Sun (0) add 1 day
+  const whatDayNumber = deliveryDate.day();
+  if (whatDayNumber === 6) {
+    deliveryDate = deliveryDate.add(2, "days");
+  } else if (whatDayNumber === 0) {
+    deliveryDate = deliveryDate.add(1, "days");
+  }
+
+  const dateString = deliveryDate.format("dddd, MMMM D");
+  return dateString;
 }
