@@ -111,6 +111,7 @@ export function renderOrderSummary() {
       const productId = link.dataset.productId;
       removeFromCart(productId);
 
+      //15h is to modify the code below with regenerating the whole HTML but, for now, I'll leave it as it's.
       const container = document.querySelector(
         `.js-cart-item-container-${productId}`
       );
