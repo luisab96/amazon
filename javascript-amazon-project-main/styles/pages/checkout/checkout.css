@@ -32,6 +32,20 @@
   align-items: start;
 }
 
+.quantity-input {
+  width: 30px;
+  display: none;
+}
+
+.save-quantity-link {
+  display: none;
+}
+
+.is-editing-quantity .quantity-input,
+.is-editing-quantity .save-quantity-link {
+  display: initial;
+}
+
 @media (max-width: 1000px) {
   .main {
     max-width: 500px;
