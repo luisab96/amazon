@@ -51,8 +51,12 @@ export function renderOrderSummary() {
               <span> Quantity: <span class="quantity-label">${
                 cartItem.quantity
               }</span> </span>
-              <span class="update-quantity-link link-primary">
+              <span class="update-quantity-link link-primary js-update-link" data-product-id="${
+                matchingProduct.id
+              }">
               Update
+              <input class="quantity-input">
+              <span class="link-primary save-quantity-link js-save-q">Save</span>
               </span>
               <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${
                 matchingProduct.id
@@ -106,6 +110,35 @@ export function renderOrderSummary() {
   }
 
   document.querySelector(".js-order-summary").innerHTML = cartSummaryHTML;
+
+  document.querySelectorAll(".js-update-link").forEach((ulink) => {
+    ulink.addEventListener("click", () => {
+      const productId = ulink.dataset.productId;
+      const container = document.querySelector(
+        ".js-cart-item-container-${productId}"
+      );
+      //Prefill input with current quantity and focus it
+      const currentQty = container.querySelector(".quantity-label").textContent;
+      const input = container.querySelector(".quantity-input");
+      input.value = currentQty;
+      input.focus();
+      container.classList.add("is-editing-quanity");
+    });
+  });
+
+  function saveQuantity(container) {
+    //Extract Product ID from container class
+    const match = container.className.match(/js-cart-item-container-(\S+)/);
+    const productId = match ? match[1] : null;
+    if (!productId) return;
+  }
+
+  // Get the value inside quantity input within this container and convert to number
+  let newValue = container.querySelector(".quantity-input").value;
+  newValue = Number(newValue);
+
+  //Validate newValue (keep existing upper bound)
+  if (Number.isNaN(newValue) || newValue < 1 || newValue > 999) return;
 
   document.querySelectorAll(".js-delete-link").forEach((link) => {
     link.addEventListener("click", () => {
