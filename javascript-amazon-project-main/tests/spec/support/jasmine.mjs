@@ -1,14 +1,12 @@
 export default {
-  spec_dir: "spec",
+  spec_dir: "..",
   spec_files: [
-    "**/*[sS]pec.?(m)js"
+    "/Users/luisab/Documents/JavaScript/superSimpleDev/javascript-amazon-project-main/tests/spec/**/*[sS]pec.?(m)js",
   ],
-  helpers: [
-    "helpers/**/*.?(m)js"
-  ],
+  helpers: ["helpers/**/*.?(m)js"],
   env: {
     stopSpecOnExpectationFailure: false,
     random: true,
-    forbidDuplicateNames: true
-  }
-}
+    forbidDuplicateNames: true,
+  },
+};

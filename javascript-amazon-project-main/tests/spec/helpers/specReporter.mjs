@@ -1,0 +1,15 @@
+import { SpecReporter } from "jasmine-spec-reporter";
+
+// Clear default reporter and add the pretty console reporter
+jasmine.getEnv().clearReporters();
+jasmine.getEnv().addReporter(
+  new SpecReporter({
+    spec: {
+      displayPending: true,
+      displayDuration: true,
+    },
+    summary: {
+      displayDuration: true,
+    },
+  })
+);

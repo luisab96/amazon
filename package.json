@@ -3,9 +3,10 @@
     "dayjs": "^1.11.19"
   },
   "devDependencies": {
-    "jasmine": "^5.13.0"
+    "jasmine": "^5.13.0",
+    "jasmine-spec-reporter": "^7.0.0"
   },
   "scripts": {
-    "test": "jasmine"
+    "test": "jasmine --config javascript-amazon-project-main/tests/spec/support/jasmine.mjs"
   }
 }
