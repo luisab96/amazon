@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@fontsource/monaspace-krypton": "^5.2.5",
     "dayjs": "^1.11.19"
   },
   "devDependencies": {
