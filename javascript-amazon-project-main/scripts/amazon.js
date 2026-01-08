@@ -1,11 +1,14 @@
 import { cart, addToCart, itemsInTheCart } from "../data/cart.js";
-import { products } from "../data/products.js";
+import { products, loadProducts } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
+
+loadProducts(renderProductGrid);
 
 let productsHTML = "";
 
-products.forEach((product) => {
-  productsHTML += `
+function renderProductGrid() {
+  products.forEach((product) => {
+    productsHTML += `
     <div class="product-container">
         <div class="product-image-container">
             <img
@@ -58,22 +61,23 @@ products.forEach((product) => {
         data-product-id="${product.id}">Add to Cart</button>
     </div>
     `;
-});
-
-const grid = document.querySelector(".js-products-grid");
-grid.innerHTML = productsHTML;
-
-updateCartSymbol();
-
-document.querySelectorAll(".js-add-to-cart").forEach((button) => {
-  button.addEventListener("click", () => {
-    const productId = button.dataset.productId;
-    addToCart(productId);
-    updateCartSymbol();
   });
-});
 
-function updateCartSymbol() {
-  let cartQuantity = itemsInTheCart();
-  document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
+  const grid = document.querySelector(".js-products-grid");
+  grid.innerHTML = productsHTML;
+
+  updateCartSymbol();
+
+  document.querySelectorAll(".js-add-to-cart").forEach((button) => {
+    button.addEventListener("click", () => {
+      const productId = button.dataset.productId;
+      addToCart(productId);
+      updateCartSymbol();
+    });
+  });
+
+  function updateCartSymbol() {
+    let cartQuantity = itemsInTheCart();
+    document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
+  }
 }

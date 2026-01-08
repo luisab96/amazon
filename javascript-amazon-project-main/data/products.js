@@ -1,9 +1,36 @@
 import { formatCurrency } from "../scripts/utils/money.js";
 
+export let products = [];
+export function loadProducts(fun) {
+  //This is know as Callback
+  const xhr = new XMLHttpRequest();
+
+  xhr.addEventListener("load", () => {
+    products = JSON.parse(xhr.response).map((productDetails) => {
+      if (productDetails.type === "clothing") {
+        return new Clothing(productDetails);
+      }
+      if (productDetails.type === "appliance") {
+        return new Appliance(productDetails);
+      }
+      return new Product(productDetails);
+    });
+
+    console.log("load products");
+    // console.log(products);
+
+    fun();
+  });
+  xhr.open("GET", "https://supersimplebackend.dev/products");
+  xhr.send();
+}
+
 export function getProduct(productId) {
   let matchingProduct;
 
   products.forEach((product) => {
+    // console.log(product.id);
+    // console.log(productId);
     if (product.id === productId) {
       matchingProduct = product;
     }
@@ -116,6 +143,11 @@ const object2 = {
 
 // object3.method();
 
+/**
+ * Load the products from the backend
+ */
+
+/*
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -608,3 +640,4 @@ export const products = [
   }
   return new Product(productDetails);
 });
+*/

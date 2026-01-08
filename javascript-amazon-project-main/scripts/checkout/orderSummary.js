@@ -22,8 +22,13 @@ export function renderOrderSummary() {
 
   cart.forEach((cartItem) => {
     const productId = cartItem.productId;
+    // console.log(cartItem);
 
     const matchingProduct = getProduct(productId);
+    if (!matchingProduct) {
+      console.warn(`Product ${productId} not found in products data.`);
+      return;
+    }
 
     const deliveryOptionId = cartItem.deliveryOptionId;
 
@@ -199,4 +204,8 @@ export function renderOrderSummary() {
   });
 }
 
-renderOrderSummary();
+// renderOrderSummary();
+/**
+ * Do NOT call renderOrderSummary() here anymore
+ * It will be called after products are loaded
+ */
