@@ -1,26 +1,85 @@
 //17a. Create a class that represents a car
-class Car {
-  constructor(brand, model) {
-    this.brand = brand;
-    this.model = model;
+export class Car {
+  #brand;
+  #model;
+  constructor(brand, model, speed, isTrunkOpen) {
+    this.#brand = brand;
+    this.#model = model;
+    this.speed = 0;
+    this.isTrunkOpen = false;
+  }
+
+  getBrand() {
+    return this.#brand;
+  }
+
+  getModel() {
+    return this.#model;
   }
 
   displayInfo() {
-    return `${this.brand} ${this.model}`;
+    const trunk = this.isTrunkOpen ? "Open" : "Closed";
+    return `${this.getBrand()} ${this.getModel()}, Speed: ${
+      this.speed
+    } km/h, Trunk: ${trunk}`;
+  }
+
+  go() {
+    if (this.isTrunkOpen) {
+      console.warn("Cannot drive while trunk is open.");
+      return this.speed;
+    }
+    this.speed = Math.min(this.speed + 5, 200);
+    return this.speed;
+  }
+
+  brake() {
+    this.speed = Math.max(this.speed - 5, 0);
+    return this.speed;
+  }
+
+  openTrunk() {
+    if (this.speed > 0) {
+      console.warn(
+        `Cannot open trunk while driving (speed ${this.speed} km/h).`
+      );
+      return false;
+    }
+    if (this.isTrunkOpen) {
+      console.warn("Trunk is already open.");
+      return false;
+    }
+    this.isTrunkOpen = true;
+    return true;
+  }
+
+  closeTrunk() {
+    if (!this.isTrunkOpen) {
+      console.warn("Trunk is already closed.");
+      return false;
+    }
+    this.isTrunkOpen = false;
+    return true;
   }
 }
 
-const coro = new Car("Toyota", "Corolla");
-const musk = new Car("Tesla", "Model 3");
-
-//17b Add a method displayInfo() that console.log `${brand} ${model}`
-// Run .displayInfo() for each car, and check the console
-console.log(musk.displayInfo());
-console.log(coro.displayInfo());
-
-//17c. Add a speed property, which represents how fast the car is going.
-// Speed should start at 0
-// Add 2 methods go() (increases speed by 5) and brake() (decreases speed by 5)
-// The speed should be limited between 0 and 200
-//Update displayInfo() to display speed at the end:
-// Call go() and brake() a few times for each car, call displayinfo() and check the console is working.
+export class RaceCar extends Car {
+  constructor(brand, model, acceleration) {
+    super(brand, model);
+    this.acceleration = acceleration;
+    this.isTrunkOpen = null;
+  }
+  displayInfo() {
+    return `${this.getBrand()} ${this.getModel()}, Speed: ${this.speed} km/h`;
+  }
+  go() {
+    this.speed = Math.min(this.speed + this.acceleration, 300);
+    return this.speed;
+  }
+  openTrunk() {
+    return "It cannot be used here as race cars don't have trunk";
+  }
+  closeTrunk() {
+    return "It cannot be used here as race cars don't have trunk";
+  }
+}
