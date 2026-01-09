@@ -115,3 +115,15 @@ export function itemsInTheCart() {
   });
   return cartQuantity;
 }
+
+export function loadCart(fun) {
+  //This is know as Callback
+  const xhr = new XMLHttpRequest();
+
+  xhr.addEventListener("load", () => {
+    console.log(xhr.response);
+    fun();
+  });
+  xhr.open("GET", "https://supersimplebackend.dev/cart");
+  xhr.send();
+}
