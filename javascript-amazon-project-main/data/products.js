@@ -24,22 +24,28 @@ export function loadProductsFetch() {
 }
 
 export async function loadProductsAFetch() {
-  const response = await fetch("https://supersimplebackend.dev/products");
-  const productsData = await response.json();
+  try {
+    const response = await fetch("https://supersimplebackend.dev/products");
+    const productsData = await response.json();
 
-  products = productsData.map((productDetails) => {
-    if (productDetails.type === "clothing") {
-      return new Clothing(productDetails);
-    }
-    if (productDetails.type === "appliance") {
-      return new Appliance(productDetails);
-    }
-    return new Product(productDetails);
-  });
-  console.log("load products");
+    products = productsData.map((productDetails) => {
+      if (productDetails.type === "clothing") {
+        return new Clothing(productDetails);
+      }
+      if (productDetails.type === "appliance") {
+        return new Appliance(productDetails);
+      }
+      return new Product(productDetails);
+    });
+    console.log("load products");
+    return response;
+  } catch (error) {
+    console.log("Unexpected error. Please try again No.");
+  }
+}
 
-  return response;
-} // By default, Fetch does a GET
+loadProductsAFetch();
+// By default, Fetch does a GET
 
 // loadProductsFetch().then(() => {
 //   console.log("next step");
