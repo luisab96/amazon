@@ -6,6 +6,23 @@ import { renderCheckoutHeader } from "./checkout/checkoutHeader.js";
 import { loadProductsAFetch } from "../data/products.js";
 import { loadCart } from "../data/cart.js";
 
+async function loadPage() {
+  await loadProductsAFetch();
+
+  const value = await new Promise((resolve) => {
+    loadCart(() => {
+      resolve();
+    });
+  });
+
+  renderCheckoutHeader();
+  renderOrderSummary();
+  renderPaymentSummary();
+}
+
+loadPage();
+
+/*
 Promise.all([
   loadProductsAFetch(),
   new Promise((resolve) => {
@@ -19,7 +36,7 @@ Promise.all([
   renderOrderSummary();
   renderPaymentSummary();
 });
-
+*/
 /*
 //Promises magic
 new Promise((resolve) => {
